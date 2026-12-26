@@ -100,10 +100,10 @@ review:
     the package and approved its public release on GitHub.
 
 alignment:
-  namespace: "Arxiv.«2403.03937»"
+  namespace: "DSICCompetition"
   statements:
     - source: "Formal Conjectures PR #10689 and arXiv:2403.03937v1, §7"
-      lean: "Arxiv.«2403.03937».dsic_competition_complexity"
+      lean: "DSICCompetition.dsic_competition_complexity"
       module: "Solution"
       status: "proved"
       note: "The type uses an eventual quantifier in n and a least sufficient integer for each m in the specified range."

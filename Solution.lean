@@ -4689,8 +4689,8 @@ end
 
 public section
 
-open Filter Set
-namespace Arxiv.«2403.03937»
+open Filter Set Arxiv.«2403.03937»
+namespace DSICCompetition
 
 /-- The least sufficient number of additional bidders grows as $\Theta(\sqrt{nm})$,
 with constants uniform for $2 \le m \le n$ as $n$ tends to infinity. -/
@@ -4701,5 +4701,5 @@ theorem dsic_competition_complexity :
           a * Real.sqrt ((n : ℝ) * m) ≤ c ∧ (c : ℝ) ≤ b * Real.sqrt ((n : ℝ) * m) := by
   exact PricePair.dsic_competition_complexity
 
-end Arxiv.«2403.03937»
+end DSICCompetition
 end
