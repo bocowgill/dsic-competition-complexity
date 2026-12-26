@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Competition Complexity Against Dominant-Strategy Revenue"
+  description: >-
+    For independent additive bidders with a common product prior over regular
+    nonnegative item values, the number of extra bidders needed for reserve-free
+    separate second-price auctions to match the optimal dominant-strategy
+    revenue is of order sqrt(nm), uniformly for 2 ≤ m ≤ n as n tends to
+    infinity. A deterministic auction with identical item marginals gives the
+    lower bound. The upper bound allows randomized allocations, atoms, and
+    unbounded marginal supports. A working paper is forthcoming.
+  authors: ["Bo Cowgill"]
+  responsible_maintainers: ["Bo Cowgill"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.GT", "econ.TH"]
+  msc2020: ["91B03", "91B26"]
+
+sources:
+  - title: "Uniform competition complexity against the dominant-strategy optimum"
+    type: original-proof
+    relationship: other
+    note: >-
+      This development gives a deterministic lower-bound construction for the
+      dominant-strategy benchmark and a self-contained upper-bound proof. The
+      original-result designation concerns the paired bounds for that benchmark.
+      The upper-bound order already follows from prior work. Priority has not
+      been independently established.
+  - title: "Settling the Competition Complexity of Additive Buyers over Independent Items"
+    type: paper
+    authors: ["Mahsa Derakhshan", "Emily Ryu", "S. Matthew Weinberg", "Eric Xue"]
+    id: "arXiv:2403.03937v1"
+    location: "https://arxiv.org/html/2403.03937v1#S7"
+    relationship: background
+    note: "Definition 2.3 gives the competitive comparison. Section 7 asks about the dominant-strategy benchmark. Their matching-order lower bound uses Bayesian incentive constraints."
+  - title: "Optimal (and Benchmark-Optimal) Competition Complexity for Additive Buyers over Independent Items"
+    type: paper
+    authors: ["Hedyeh Beyhaghi", "S. Matthew Weinberg"]
+    id: "arXiv:1812.01794"
+    location: "https://arxiv.org/pdf/1812.01794#page=11"
+    relationship: background
+    note: "Theorem 6 already supplies an upper bound of the required order for the larger Bayesian benchmark. This submission proves the upper bound directly in its formal model."
+  - title: "A Bulow-Klemperer Theorem for Bundling and Improved Approximation Bounds for Simple Auctions"
+    type: paper
+    authors: ["Yichen Huang"]
+    id: "arXiv:2610.24973v2"
+    location: "https://arxiv.org/html/2610.24973v2#S2"
+    relationship: background
+    note: "Section 2 supplies context for the upper-tail quantile definition of regularity."
+
+related_formalizations:
+  - id: "https://github.com/bocowgill/formal-conjectures/blob/8be4e28e0b207126e06330d1226484847d7f592e/FormalConjectures/Arxiv/2403.03937/DSICCompetitionComplexity.lean"
+    relationship: builds-on
+    note: "Formal Conjectures PR #10689 supplies the benchmark definitions and theorem statement. The proof here was developed separately."
+
+status:
+  scope: >-
+    The compared theorem is the DSIC competition complexity question in PR
+    #10689. The market has a common product prior with additive bidders,
+    regular nonnegative marginals, and one unit per item. The benchmark
+    requires measurable allocation and payment rules, nonnegative expected
+    bidder payments, and participation at every supported report profile.
+    For all sufficiently large n and every 2 ≤ m ≤ n, the least sufficient
+    bidder count exists and satisfies universal lower and upper bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 (Codex)"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean and Mathlib, incremental Lean language-server checks, and scripted source and axiom audits."
+    - method: agent
+      models: ["gpt-6.2-sol"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Lake, and local Comparator checks for the standalone formalization."
+  notes: "Codex was used to formalize the proof in Lean and to prepare and check the standalone formalization."
+
+fidelity:
+  divergences: >-
+    The theorem type and benchmark definitions match the cited PR. The
+    Challenge includes the relevant auction definitions so its sole import
+    can be Mathlib. The result concerns worst-case regular priors that may
+    depend on n and m. The deterministic lower-bound example has an atom at
+    its upper endpoint. The constants do not claim sharpness. The proof
+    makes no separate claim for atomless marginals, a fixed prior across
+    market sizes, or m outside 2 ≤ m ≤ n.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Codex checked the statement against the upstream declaration, audited the
+    benchmark definitions, and checked the proof in Lean. Bo Cowgill reviewed
+    the package and approved its public release on GitHub.
+
+alignment:
+  namespace: "Arxiv.«2403.03937»"
+  statements:
+    - source: "Formal Conjectures PR #10689 and arXiv:2403.03937v1, §7"
+      lean: "Arxiv.«2403.03937».dsic_competition_complexity"
+      module: "Solution"
+      status: "proved"
+      note: "The type uses an eventual quantifier in n and a least sufficient integer for each m in the specified range."
+
+acknowledgements: "Mathlib contributors and the Formal Conjectures authors, whose Apache-2.0 benchmark definitions are included."
