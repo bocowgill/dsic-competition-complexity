@@ -92,12 +92,9 @@ fidelity:
     market sizes, or m outside 2 ≤ m ≤ n.
 
 review:
-  status: "agent-reviewed"
-  reviewers: ["OpenAI Codex"]
-  notes: >-
-    Codex checked the statement against the upstream declaration, audited the
-    benchmark definitions, and checked the proof in Lean. Bo Cowgill reviewed
-    the package and approved its public release on GitHub.
+  status: "author-verified"
+  reviewers: ["Bo Cowgill"]
+  notes: "Bo Cowgill read and reviewed the formalization package."
 
 alignment:
   namespace: "DSICCompetition"
